@@ -39,27 +39,86 @@
 
         .rl-menu-btn {
             position: relative;
+            overflow: hidden;
             background: linear-gradient(90deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.72) 100%);
             border-left: 4px solid #38bdf8;
-            transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+            transform-origin: left center;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease;
+        }
+
+        .rl-menu-btn::after,
+        .rl-play-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 75%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+            transform: skewX(-22deg);
+            pointer-events: none;
+        }
+
+        .rl-menu-btn:hover::after,
+        .rl-play-btn:hover::after {
+            animation: menuSweepShine 0.65s ease forwards;
         }
 
         .rl-menu-btn:hover,
         .rl-menu-btn.active {
-            transform: translateX(8px);
-            background: linear-gradient(90deg, rgba(2, 132, 199, 0.92) 0%, rgba(30, 64, 175, 0.72) 100%);
+            transform: translateX(12px) scale(1.06);
+            background: linear-gradient(90deg, rgba(2, 132, 199, 0.96) 0%, rgba(30, 64, 175, 0.82) 100%);
             border-left-color: #facc15;
+            box-shadow: 0 10px 28px rgba(14, 165, 233, 0.35);
         }
 
         .rl-play-btn {
+            position: relative;
+            overflow: hidden;
             background: linear-gradient(90deg, #0284c7 0%, #2563eb 65%, #38bdf8 100%);
             border-left: 5px solid #fde047;
             box-shadow: 0 0 24px rgba(37, 99, 235, 0.45);
-            transition: transform 0.14s ease, filter 0.14s ease;
+            transform-origin: left center;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, box-shadow 0.22s ease;
         }
 
         .rl-play-btn:hover {
-            transform: translateX(8px) scale(1.01);
+            transform: translateX(14px) scale(1.08);
+            filter: brightness(1.12);
+            box-shadow: 0 12px 34px rgba(56, 189, 248, 0.65), 0 0 16px rgba(250, 204, 21, 0.5);
+        }
+
+        @keyframes menuSweepShine {
+            from {
+                left: -120%;
+            }
+            to {
+                left: 145%;
+            }
+        }
+
+        #main-menu button,
+        #modal-play button,
+        #modal-rooms button,
+        #modal-profile button,
+        #modal-garage button,
+        #modal-shop button,
+        #modal-options button,
+        #modal-pause button,
+        #modal-gameover button {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        #modal-play button:hover,
+        #modal-rooms button:hover,
+        #modal-profile button:hover,
+        #modal-garage button:hover,
+        #modal-shop button:hover,
+        #modal-options button:hover,
+        #modal-pause button:hover,
+        #modal-gameover button:hover {
+            transform: scale(1.045);
+            box-shadow: 0 8px 22px rgba(14, 165, 233, 0.28);
             filter: brightness(1.08);
         }
 
@@ -113,6 +172,72 @@
             display: flex !important;
             visibility: visible !important;
             opacity: 1 !important;
+        }
+
+        @keyframes menuSlideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes menuFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes modalPopIn {
+            from {
+                opacity: 0;
+                transform: scale(0.94) translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes playBtnGlow {
+            0%, 100% {
+                box-shadow: 0 0 22px rgba(37, 99, 235, 0.45);
+            }
+            50% {
+                box-shadow: 0 0 36px rgba(56, 189, 248, 0.8), 0 0 14px rgba(250, 204, 21, 0.45);
+            }
+        }
+
+        .menu-header-anim {
+            animation: menuFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .menu-footer-anim {
+            animation: menuFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+        }
+
+        .menu-btn-stagger-1 { animation: menuSlideInLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both, playBtnGlow 2.6s ease-in-out infinite; }
+        .menu-btn-stagger-2 { animation: menuSlideInLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.11s both; }
+        .menu-btn-stagger-3 { animation: menuSlideInLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.17s both; }
+        .menu-btn-stagger-4 { animation: menuSlideInLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.23s both; }
+        .menu-btn-stagger-5 { animation: menuSlideInLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.29s both; }
+        .menu-btn-stagger-6 { animation: menuSlideInLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both; }
+
+        .modal-card-anim {
+            animation: modalPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .rl-menu-btn:active,
+        .rl-play-btn:active {
+            transform: translateX(4px) scale(0.985);
         }
     </style>
 </head>
@@ -241,7 +366,7 @@
     </div>
 
     <div id="main-menu" class="fixed inset-0 z-30 flex flex-col justify-between p-4 sm:p-8 bg-gradient-to-r from-slate-950/90 via-slate-950/45 to-slate-950/75">
-        <div class="flex items-start justify-between gap-4">
+        <div class="menu-header-anim flex items-start justify-between gap-4">
             <div>
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-widest">
                     Temporada 01 • Arena 3D
@@ -254,45 +379,45 @@
                 </div>
             </div>
 
-            <button id="btn-news-tab" class="glass-panel hover:bg-slate-800/90 rounded-l-xl sm:rounded-xl px-4 py-2.5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-amber-300 shadow-lg">
+            <button id="btn-news-tab" class="glass-panel hover:bg-slate-800/90 hover:scale-105 active:scale-95 transition-transform rounded-l-xl sm:rounded-xl px-4 py-2.5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-amber-300 shadow-lg">
                 <span>NEWS</span>
                 <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             </button>
         </div>
 
         <div class="my-auto max-w-sm w-full flex flex-col gap-2.5">
-            <button id="btn-menu-play" class="rl-play-btn w-full text-left px-5 py-3.5 rounded-r-xl font-rl text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white flex items-center justify-between">
+            <button id="btn-menu-play" class="rl-play-btn menu-btn-stagger-1 w-full text-left px-5 py-3.5 rounded-r-xl font-rl text-2xl sm:text-3xl font-bold uppercase tracking-wider text-white flex items-center justify-between">
                 <span>PLAY</span>
                 <span class="text-xs font-sans font-bold px-2.5 py-0.5 rounded bg-black/30 text-yellow-200" id="menu-mode-badge">1V1</span>
             </button>
 
-            <button id="btn-menu-garage" class="rl-menu-btn w-full text-left px-5 py-3 rounded-r-xl font-rl text-xl sm:text-2xl font-bold uppercase tracking-wider text-slate-100 flex items-center justify-between">
+            <button id="btn-menu-garage" class="rl-menu-btn menu-btn-stagger-2 w-full text-left px-5 py-3 rounded-r-xl font-rl text-xl sm:text-2xl font-bold uppercase tracking-wider text-slate-100 flex items-center justify-between">
                 <span>GARAGE / BOLA</span>
                 <span class="text-xs font-sans text-sky-300" id="menu-ball-label">Carbono</span>
             </button>
 
-            <button id="btn-menu-shop" class="rl-menu-btn w-full text-left px-5 py-3 rounded-r-xl font-rl text-xl sm:text-2xl font-bold uppercase tracking-wider text-slate-100 flex items-center justify-between">
+            <button id="btn-menu-shop" class="rl-menu-btn menu-btn-stagger-3 w-full text-left px-5 py-3 rounded-r-xl font-rl text-xl sm:text-2xl font-bold uppercase tracking-wider text-slate-100 flex items-center justify-between">
                 <span>LOJA</span>
                 <span class="text-xs font-sans font-extrabold text-amber-300" id="menu-points-badge">0 PTS</span>
             </button>
 
-            <button id="btn-menu-rooms" class="rl-menu-btn w-full text-left px-5 py-3 rounded-r-xl font-rl text-xl sm:text-2xl font-bold uppercase tracking-wider text-slate-100 flex items-center justify-between">
+            <button id="btn-menu-rooms" class="rl-menu-btn menu-btn-stagger-4 w-full text-left px-5 py-3 rounded-r-xl font-rl text-xl sm:text-2xl font-bold uppercase tracking-wider text-slate-100 flex items-center justify-between">
                 <span>SALAS</span>
                 <span class="text-xs font-sans text-amber-300" id="menu-rooms-badge">BR-SAO</span>
             </button>
 
-            <button id="btn-menu-profile" class="rl-menu-btn w-full text-left px-5 py-3 rounded-r-xl font-rl text-xl sm:text-2xl font-bold uppercase tracking-wider text-slate-100 flex items-center justify-between">
+            <button id="btn-menu-profile" class="rl-menu-btn menu-btn-stagger-5 w-full text-left px-5 py-3 rounded-r-xl font-rl text-xl sm:text-2xl font-bold uppercase tracking-wider text-slate-100 flex items-center justify-between">
                 <span>PROFILE</span>
                 <span class="text-xs font-sans text-emerald-300" id="menu-platform-label">PC</span>
             </button>
 
-            <button id="btn-menu-options" class="rl-menu-btn w-full text-left px-5 py-3 rounded-r-xl font-rl text-xl sm:text-2xl font-bold uppercase tracking-wider text-slate-100 flex items-center justify-between">
+            <button id="btn-menu-options" class="rl-menu-btn menu-btn-stagger-6 w-full text-left px-5 py-3 rounded-r-xl font-rl text-xl sm:text-2xl font-bold uppercase tracking-wider text-slate-100 flex items-center justify-between">
                 <span>OPTIONS</span>
                 <span class="text-xs font-sans text-amber-300">GRAFICOS</span>
             </button>
         </div>
 
-        <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="menu-footer-anim flex flex-wrap items-end justify-between gap-4">
             <div class="glass-panel rounded-xl px-4 py-2.5 flex items-center gap-3.5 border-l-4 border-l-sky-400">
                 <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-700 flex items-center justify-center font-rl text-xl font-bold text-white shadow">
                     RW
@@ -324,7 +449,7 @@
     </div>
 
     <div id="modal-play" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="glass-panel rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+        <div class="glass-panel modal-card-anim rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <h2 class="font-rl text-3xl font-bold uppercase tracking-wider text-sky-400">CONFIGURAR PARTIDA</h2>
                 <button data-close="modal-play" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">FECHAR</button>
@@ -377,7 +502,7 @@
     </div>
 
     <div id="modal-rooms" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="glass-panel rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+        <div class="glass-panel modal-card-anim rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <div>
                     <h2 class="font-rl text-3xl font-bold uppercase tracking-wider text-amber-300">SERVIDOR BRASIL</h2>
@@ -440,7 +565,7 @@
     </div>
 
     <div id="modal-profile" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="glass-panel rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+        <div class="glass-panel modal-card-anim rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <h2 class="font-rl text-3xl font-bold uppercase tracking-wider text-emerald-400">PERFIL DO JOGADOR</h2>
                 <button data-close="modal-profile" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">FECHAR</button>
@@ -486,7 +611,7 @@
     </div>
 
     <div id="modal-garage" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="glass-panel rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+        <div class="glass-panel modal-card-anim rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <h2 class="font-rl text-3xl font-bold uppercase tracking-wider text-sky-400">IMAGEM DA BOLA</h2>
                 <button data-close="modal-garage" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">FECHAR</button>
@@ -507,7 +632,7 @@
     </div>
 
     <div id="modal-shop" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="glass-panel rounded-2xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+        <div class="glass-panel modal-card-anim rounded-2xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <div>
                     <h2 class="font-rl text-3xl font-bold uppercase tracking-wider text-amber-300">LOJA DE ITENS</h2>
@@ -604,7 +729,7 @@
     </div>
 
     <div id="modal-options" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="glass-panel rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+        <div class="glass-panel modal-card-anim rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <h2 class="font-rl text-3xl font-bold uppercase tracking-wider text-amber-300">GRAFICOS</h2>
                 <button data-close="modal-options" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">FECHAR</button>
@@ -638,7 +763,7 @@
     </div>
 
     <div id="modal-pause" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="glass-panel rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-3 text-center">
+        <div class="glass-panel modal-card-anim rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-3 text-center">
             <h2 class="font-rl text-3xl font-bold uppercase tracking-wider text-white">JOGO PAUSADO</h2>
             <button id="btn-resume" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 font-bold uppercase text-xs">Continuar</button>
             <button id="btn-restart-match" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold uppercase text-xs">Reiniciar Partida</button>
@@ -647,7 +772,7 @@
     </div>
 
     <div id="modal-gameover" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="glass-panel rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-center">
+        <div class="glass-panel modal-card-anim rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 text-center">
             <div id="gameover-title" class="font-rl text-4xl font-bold uppercase tracking-wider text-amber-300">FIM DE JOGO</div>
             <div id="gameover-score" class="font-rl text-3xl font-bold text-white">Azul 0 - 0 Laranja</div>
             <div class="flex gap-2.5">
