@@ -240,30 +240,6 @@
         </div>
     </div>
 
-    <div id="screen-action-buttons" class="hidden fixed bottom-20 left-3 z-50 flex flex-wrap items-center gap-1.5 max-w-[75vw] pointer-events-auto">
-        <button id="action-btn-throttle" class="touch-btn px-2.5 h-10 rounded-xl text-[11px] font-extrabold uppercase text-white">
-            W
-        </button>
-        <button id="action-btn-reverse" class="touch-btn px-2.5 h-10 rounded-xl text-[11px] font-extrabold uppercase text-slate-200">
-            S
-        </button>
-        <button id="action-btn-left" class="touch-btn px-2.5 h-10 rounded-xl text-[11px] font-extrabold uppercase text-sky-300">
-            ◀ A
-        </button>
-        <button id="action-btn-right" class="touch-btn px-2.5 h-10 rounded-xl text-[11px] font-extrabold uppercase text-sky-300">
-            ▶ D
-        </button>
-        <button id="action-btn-drift" class="touch-btn px-2.5 h-10 rounded-xl text-[11px] font-extrabold uppercase text-cyan-300">
-            Drift
-        </button>
-        <button id="action-btn-boost" class="touch-btn px-3 h-10 rounded-xl text-[11px] font-extrabold uppercase text-amber-300">
-            Boost
-        </button>
-        <button id="action-btn-jump" class="touch-btn px-3 h-10 rounded-xl text-[11px] font-extrabold uppercase text-emerald-300">
-            Pular
-        </button>
-    </div>
-
     <div id="main-menu" class="fixed inset-0 z-30 flex flex-col justify-between p-4 sm:p-8 bg-gradient-to-r from-slate-950/90 via-slate-950/45 to-slate-950/75">
         <div class="flex items-start justify-between gap-4">
             <div>
@@ -2841,18 +2817,17 @@
             resetPositionsForKickoff();
 
             document.getElementById('hud-top').classList.add('hidden');
-            document.getElementById('hud-bottom').classList.add('hidden');
+            const hudBottomEl = document.getElementById('hud-bottom');
+            if (hudBottomEl) {
+                hudBottomEl.classList.add('hidden');
+                hudBottomEl.style.bottom = '';
+            }
             document.getElementById('pc-controls-hint').classList.add('hidden');
             document.getElementById('console-controls-hint').classList.add('hidden');
             const mobileControlsEl = document.getElementById('mobile-controls');
             if (mobileControlsEl) {
                 mobileControlsEl.classList.remove('game-pad-visible');
                 mobileControlsEl.classList.add('hidden');
-            }
-            const actionButtonsEl = document.getElementById('screen-action-buttons');
-            if (actionButtonsEl) {
-                actionButtonsEl.classList.remove('game-pad-visible');
-                actionButtonsEl.classList.add('hidden');
             }
             document.getElementById('modal-pause').classList.add('hidden');
             document.getElementById('modal-gameover').classList.add('hidden');
@@ -2863,15 +2838,17 @@
             const isActiveMatch = gameState !== 'PAUSED' && gameState !== 'GAMEOVER' && gameState !== 'MENU';
             const isMobileMode = platform === 'mobile' || (platform !== 'console' && isTouchMobileDevice());
             const showMobileControls = isActiveMatch && isMobileMode;
-            const showActionButtons = isActiveMatch && isMobileMode;
             const showConsoleHint = isActiveMatch && platform === 'console';
 
             const mobileControlsEl = document.getElementById('mobile-controls');
-            const actionButtonsEl = document.getElementById('screen-action-buttons');
             const consoleHintEl = document.getElementById('console-controls-hint');
             const hudTopEl = document.getElementById('hud-top');
+            const hudBottomEl = document.getElementById('hud-bottom');
             if (hudTopEl) {
                 hudTopEl.style.zIndex = isActiveMatch ? '60' : '20';
+            }
+            if (hudBottomEl) {
+                hudBottomEl.style.bottom = showMobileControls ? '4.75rem' : '';
             }
 
             if (mobileControlsEl) {
@@ -2881,14 +2858,6 @@
                 mobileControlsEl.style.visibility = showMobileControls ? 'visible' : 'hidden';
                 mobileControlsEl.style.opacity = showMobileControls ? '1' : '0';
                 mobileControlsEl.style.zIndex = '50';
-            }
-            if (actionButtonsEl) {
-                actionButtonsEl.classList.toggle('hidden', !showActionButtons);
-                actionButtonsEl.classList.toggle('game-pad-visible', showActionButtons);
-                actionButtonsEl.style.display = showActionButtons ? 'flex' : 'none';
-                actionButtonsEl.style.visibility = showActionButtons ? 'visible' : 'hidden';
-                actionButtonsEl.style.opacity = showActionButtons ? '1' : '0';
-                actionButtonsEl.style.zIndex = '50';
             }
             if (consoleHintEl) {
                 consoleHintEl.classList.toggle('hidden', !showConsoleHint);
